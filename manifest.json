@@ -1,0 +1,10 @@
+{
+  "id": "agy-sidebar",
+  "name": "Antigravity Sidebar",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Run Antigravity CLI (agy) in your Obsidian sidebar with mode, effort, model, and conversation controls.",
+  "author": "AGY Sidebar Contributors",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,156 @@
+.workspace-leaf-content[data-type="agy-terminal"] .view-content {
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+}
+
+.agy-terminal {
+	height: 100%;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 8px 12px;
+	padding-bottom: calc(8px + var(--status-bar-height, 0px) + env(safe-area-inset-bottom, 0px));
+	box-sizing: border-box;
+	background-color: var(--background-secondary);
+	overflow: hidden;
+}
+
+.agy-terminal-host {
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	position: relative;
+	background-color: var(--background-secondary);
+	overscroll-behavior: contain;
+}
+
+.agy-terminal-host .xterm {
+	height: 100%;
+	/* DO NOT add padding here - it breaks xterm canvas character positioning */
+	background-color: var(--background-secondary);
+}
+
+.agy-terminal-host .xterm .xterm-screen {
+	background-color: var(--background-secondary);
+}
+
+.agy-terminal-host .xterm-viewport {
+	overflow-y: auto !important;
+	background-color: var(--background-secondary) !important;
+	overscroll-behavior: contain;
+	scrollbar-gutter: stable;
+}
+
+.agy-terminal-host .xterm-viewport::-webkit-scrollbar {
+	width: 12px;
+}
+
+.agy-terminal-host .xterm-viewport::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.agy-terminal-host .xterm-viewport::-webkit-scrollbar-thumb {
+	background-color: var(--scrollbar-thumb-bg, var(--background-modifier-border));
+	border-radius: 6px;
+	border: 3px solid transparent;
+	background-clip: content-box;
+}
+
+.agy-terminal-host .xterm-viewport::-webkit-scrollbar-thumb:hover {
+	background-color: var(--scrollbar-active-thumb-bg, var(--text-faint));
+}
+
+/* Stacked textarea settings (env vars, additional workspace directories) */
+.agy-sidebar-stacked-setting {
+	display: block;
+}
+
+.agy-sidebar-stacked-setting .setting-item-info {
+	margin-bottom: 8px;
+}
+
+.agy-sidebar-stacked-setting .setting-item-control {
+	width: 100%;
+}
+
+.agy-sidebar-stacked-setting textarea {
+	width: 100%;
+	min-height: 2.6em;
+	resize: vertical;
+	overflow-y: hidden;
+	font-family: var(--font-monospace);
+}
+
+/* IME support: keep textarea positioned near cursor for input method candidate window */
+.agy-terminal-host .xterm .xterm-helper-textarea {
+	opacity: 0;
+	border: 0;
+	padding: 0;
+	outline: none;
+	pointer-events: none;
+}
+
+.agy-terminal-picker-action .agy-terminal-picker-title {
+	color: var(--text-accent);
+}
+
+.agy-terminal-picker-item {
+	position: relative;
+}
+
+.agy-terminal-picker-item:not(.agy-terminal-picker-action) {
+	padding-right: 26px;
+}
+
+.agy-terminal-picker-icon {
+	float: left;
+	margin-right: 8px;
+	color: var(--text-accent);
+	display: flex;
+	align-items: center;
+}
+
+.agy-terminal-picker-icon .svg-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.agy-terminal-picker-forget {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	opacity: 0;
+	pointer-events: none;
+	color: var(--text-faint);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	transition: opacity 80ms ease;
+}
+
+.agy-terminal-picker-item:hover .agy-terminal-picker-forget {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.agy-terminal-picker-forget:hover {
+	color: var(--text-muted);
+	background-color: var(--background-modifier-hover);
+}
+
+.agy-terminal-picker-forget .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+.agy-terminal-suggest-sub {
+	color: var(--text-muted);
+	font-family: var(--font-monospace);
+	font-size: 0.85em;
+}
