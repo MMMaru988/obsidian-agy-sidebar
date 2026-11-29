@@ -1,18 +1,12 @@
 // src/plugin.js - Antigravity Sidebar (agy-sidebar)
 // Derived from obsidian-claude-sidebar (MIT License) and tailored for Antigravity CLI (agy).
-var main_exports = {};
-__export(main_exports, {
-  default: () => AgySidebarPlugin
-});
-module.exports = __toCommonJS(main_exports);
-
-var import_obsidian = require("obsidian");
-var import_xterm = __toESM(require_xterm());
-var import_addon_fit = __toESM(require_addon_fit());
-var import_child_process = require("child_process");
-var path = __toESM(require("path"));
-var fs = __toESM(require("fs"));
-var { StringDecoder } = require("string_decoder");
+import * as import_obsidian from "obsidian";
+import * as import_xterm from "@xterm/xterm";
+import * as import_addon_fit from "@xterm/addon-fit";
+import * as import_child_process from "child_process";
+import * as path from "path";
+import * as fs from "fs";
+import { StringDecoder } from "string_decoder";
 
 var VIEW_TYPE = "agy-terminal";
 var AGY_BINARY = "agy";
@@ -2054,3 +2048,5 @@ var AgySidebarPlugin = class extends import_obsidian.Plugin {
     return true;
   }
 };
+
+export default AgySidebarPlugin;

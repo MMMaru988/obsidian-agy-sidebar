@@ -1,6 +1,6 @@
 {
   "name": "obsidian-agy-sidebar",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "Run Antigravity CLI (agy) in your Obsidian sidebar.",
   "main": "main.js",
   "scripts": {

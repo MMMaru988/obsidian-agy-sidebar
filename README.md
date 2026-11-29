@@ -28,6 +28,6 @@ Derived from [obsidian-claude-sidebar](https://github.com/derek-larson14/obsidia
 - **Windows**: Python 3 with `pywinpty` installed (`pip install pywinpty`).
 - **macOS / Linux**: Python 3 (built-in `pty` module, no extra packages needed).
 
-## Local Rebuild (No Node.js Required)
+## Build & Local Development
 
-Run `./build-local.ps1` in PowerShell to rebuild `main.js` and sync `main.js`, `manifest.json`, and `styles.css` into `.obsidian/plugins/agy-sidebar/`.
+Run `npm install` and `npm run build` to bundle `main.js` via `esbuild` (`npm run dev` for watch mode), or run `./build-local.ps1` in PowerShell to build and sync `main.js`, `manifest.json`, and `styles.css` into `.obsidian/plugins/agy-sidebar/`.
